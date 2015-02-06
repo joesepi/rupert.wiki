@@ -1,10 +1,27 @@
 *In Progress*
 
-Rupert Plugins allow third-party developers a convenient way to expose their library to Rupert. Rupert plugins usually perform by adding configuration information to Rupert, but can also reach in and modify behaviors of Rupert and Stassets in an aspect-oriented way (sometimes called "monkey patching").
+Rupert Plugins allow third-party developers a convenient way to expose their library to Rupert. Rupert plugins usually perform by adding configuration information to Rupert; they do so by calling `config.prepend` or `config.append` in the `src/config.js` file of the plugin itself. This way, when the Rupert application starts up, it loads the main file (which is configured in an npm module's package.json file; in typical Rupert plugins, it should be `src/config.js`) which then appends/prepends the configuration options to Ruperts **awesome power box joy bundler**. (?? No really, what is happening here? Maybe some more information on how the grunt set up is or at least a link to a Rupert grunt overview?)
 
-Rupert finds plugins by looking for npm dependencies with `rupert-plugin-` as a module name prefix, and also by looking at the `plugins` key of the `config` object. Rupert will `require` the main file in the package, and expects a function returned. That function will get called with the [`config`](https://github.com/RupertJS/rupert/wiki/Config-API) object.
+A Rupert plugin can also reach in and modify behaviors of Rupert and Stassets in an aspect-oriented way (sometimes called "monkey patching").
 
-# Production
+Rupert finds plugins by looking for npm dependencies with `rupert-plugin-` as a module name prefix, and also (?? Does it do both?) by looking at the `plugins` key of the `config` object. Rupert will `require` the main file in the package, and expects a function returned. That function will get called with the [`config`](https://github.com/RupertJS/rupert/wiki/Config-API) object.
+
+NOTES:
+mention stassets as a compile library
+var cts = require('rupert').Stassets.constructors;
+
+
+
+
+
+# Examples
+
+Below is a super simple plugin which simply allows for a transpiler to be added to the build pipeline.
+
+```javascript
+module.exports = function(config){
+};
+```
 
 This pattern will cover most third party integrations. Add the local dependencies folder (node_modules) to the vendors prefix. Add each file as needed in the vendors arrays.
 
@@ -68,7 +85,7 @@ Follow the steps [here](https://github.com/RupertJS/rupert#getting-started) to i
 
 ## Adding a renderer
 
-Rupert and Stassets can be extended by adding additional file types for js, css, and html transpilation. Stassets' constructor types for `Script`, `Template`, and `Style` have static `renderers` objects. Any key on the `renderers` will be used as a file extension, and when files of that type update Stassets will pass the raw file content (in utf-8) and the relative file path to the renderer function. The return value of the function should resolve (either a promise that resolve, or be the value) of an object with properties `content`, `sourceMap`, and `path`. `content` should be the utf-8 transpiled JS, CSS, or HTML; `sourceMap` should be a Javascript Source Map object (version 3), and `path` should be the passed `path` value as a nonce. 
+Rupert and Stassets can be extended by adding additional file types for js, css, and html transpilation. Stassets' constructor types for `Script`, `Template`, and `Style` have static `renderers` objects. Any key on the `renderers` will be used as a file extension, and when files of that type update Stassets will pass the raw file content (in utf-8) and the relative file path to the renderer function. The return value of the function should resolve (either a promise that resolve, or be the value) of an object with properties `content`, `sourceMap`, and `path`. `content` should be the utf-8 transpiled JS, CSS, or HTML; `sourceMap` should be a Javascript Source Map object (version 3), and `path` should be the passed `path` value as a nonce.
 
 ```javascript
 ScriptWatcher = require('rupert').Stassets.constructors.Script;
