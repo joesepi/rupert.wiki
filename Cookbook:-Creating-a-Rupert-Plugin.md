@@ -6,13 +6,9 @@ A Rupert plugin can also reach in and modify behaviors of Rupert and Stassets in
 
 Rupert finds plugins by looking for npm dependencies with `rupert-plugin-` as a module name prefix, and also (?? Does it do both?) by looking at the `plugins` key of the `config` object. Rupert will `require` the main file in the package, and expects a function returned. That function will get called with the [`config`](https://github.com/RupertJS/rupert/wiki/Config-API) object.
 
-NOTES:
-mention stassets as a compile library
+NOTES:  
+mention stassets as a compile library  
 var cts = require('rupert').Stassets.constructors;
-
-
-
-
 
 # Examples
 
